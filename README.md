@@ -106,7 +106,7 @@
 | **물리** | Unity Physics — PD 힘 제어 기반 협동 운반, 런타임 표면 재질(마찰/반발) |
 | **매치메이킹** | LAN UDP 브로드캐스트 빠른 매칭 + IP 직접 접속 (Steam 로비는 인터페이스와 구현 안내만 있고 아직 연동되지 않았습니다) |
 | **테스트** | Unity Test Framework — EditMode 테스트 487개: 순수 게임 규칙, NavMesh 굽기·경로 판정, 서버 RPC 호출 권한 |
-| **아트/사운드** | **CC0** 에셋 — Kenney(캐릭터·가구·음식·차량 킷·효과음) + PolyHaven·AmbientCG(PBR 텍스처·HDRI). 저장소에 포함되어 별도 다운로드가 필요 없습니다 |
+| **아트/사운드** | 3D 모델·텍스처·효과음은 **CC0** 에셋 — Kenney(캐릭터·가구·음식·차량 킷·효과음) + PolyHaven·AmbientCG(PBR 텍스처·HDRI). 2D 이미지(`Assets/SlopCo/Art/Generated/`, `Marketing/`)는 AI로 생성했으며 CC0가 아닙니다. 모두 저장소에 포함되어 별도 다운로드가 필요 없습니다 |
 
 ### 설계 하이라이트
 - **결정론적 규칙**: 데일리 모디파이어·화물 아키타입·콤보 계산 등 핵심 규칙은 UnityEngine에 의존하지 않는 **순수 로직**으로 분리 — 별도 네트워크 동기화 없이 서버·클라이언트가 같은 결과를 계산하고, 단위 테스트로 검증됩니다.
@@ -122,7 +122,8 @@
 
 ## 📜 크레딧 & 라이선스
 
-- **아트·오디오**: [Kenney](https://kenney.nl)(모델·효과음), [PolyHaven](https://polyhaven.com)·[AmbientCG](https://ambientcg.com)(PBR 텍스처·HDRI) 의 **CC0 1.0**(퍼블릭 도메인) 에셋 — 상업적 이용·수정·재배포 자유, 출처 표기 불필요. 전체 목록은 [`ASSET_MANIFEST.md`](ASSET_MANIFEST.md) 참고.
+- **3D 아트·오디오**: [Kenney](https://kenney.nl)(모델·효과음), [PolyHaven](https://polyhaven.com)·[AmbientCG](https://ambientcg.com)(PBR 텍스처·HDRI) 의 **CC0 1.0**(퍼블릭 도메인) 에셋 — 상업적 이용·수정·재배포 자유, 출처 표기 불필요. 전체 목록은 [`ASSET_MANIFEST.md`](ASSET_MANIFEST.md) 참고.
+- **2D 이미지**: `Assets/SlopCo/Art/Generated/`(로고·UI 아이콘·배지·데칼·파티클·튜토리얼 그림)와 `Marketing/`(키아트·스토어 이미지)는 이 프로젝트를 위해 OpenAI 이미지 생성(Codex CLI)으로 만든 이미지입니다. **CC0가 아니며**, 이용 조건은 [OpenAI 이용약관](https://openai.com/policies/terms-of-use/)을 따릅니다.
 - **네트워킹**: Unity Netcode for GameObjects (Unity Companion / 패키지 라이선스).
 - **게임 코드**: 프로젝트 소유자 지정.
 

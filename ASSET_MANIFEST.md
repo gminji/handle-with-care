@@ -1,9 +1,12 @@
-# Asset Manifest — CC0 art & audio
+# Asset Manifest — art & audio
 
-Every source below is **CC0 1.0 Universal** (public domain): free for commercial use, no attribution
+Every third-party source below is **CC0 1.0 Universal** (public domain): free for commercial use, no attribution
 required, modification & redistribution allowed. Because CC0 permits redistribution, the art is
 **committed to this repo** — clone it and the project runs, with no separate asset download step.
 Sources are credited here as good practice, not because the licence demands it.
+
+**Exception:** the 2D images in `Assets/SlopCo/Art/Generated/` and `Marketing/` are AI-generated and
+**not CC0** — see [AI-generated 2D images](#ai-generated-2d-images-not-cc0).
 
 > Unity import note: Kenney 3D packs ship FBX (Unity-native), GLB, and OBJ. This project uses the
 > **FBX** versions. The character pack is imported with **Rig → Animation Type = Humanoid** so the
@@ -29,6 +32,20 @@ Everything below lives under `Assets/SlopCo/Art/` and is referenced by the scene
 | **Harbor/Rooftop obstacles & decor** | [Kenney City Kit (Suburban)](https://kenney.nl/assets/city-kit-suburban) | `city-kit-suburban/` | 2 | `Rooftop_PlantPot` (planter) |
 | **Harbor/Rooftop obstacles & decor** | [Kenney Retro Urban Kit](https://kenney.nl/assets/retro-urban-kit) | `retro-urban-kit/` | 6 | `Harbor_Pallet`, `Rooftop_TrashCan` (closed dumpster) |
 | **Surfaces & sky** | [PolyHaven](https://polyhaven.com) + [AmbientCG](https://ambientcg.com) | `cc0/` | 12 | PBR ground/brick/wood/plaster textures, cargo cardboard, skybox HDRI — see `cc0/CREDITS.md` |
+
+## AI-generated 2D images (not CC0)
+
+These images were made for this project with OpenAI image generation (the Codex CLI image tool).
+They are **not CC0** and not public domain; their use is governed by the
+[OpenAI Terms of Use](https://openai.com/policies/terms-of-use/). Like the art above, they are committed to the repo.
+
+| Folder | Contents |
+|---|---|
+| `Assets/SlopCo/Art/Generated/Brand/` | Game logos (EN, KO), SlopCo company logo, app icon |
+| `Assets/SlopCo/Art/Generated/UI/` | Map cards, stamps, modifier / augment / item / upgrade / cargo icons, rank and grade badges, MVP badges, ping/emote and HUD pictograms, tutorial pictures |
+| `Assets/SlopCo/Art/Generated/Decals/`, `Textures/` | Shipping stickers, van livery, floor markings, posters, hazard-stripe tile |
+| `Assets/SlopCo/Art/Generated/VFX/` | Particle sprites: smoke, spark, explosion flash, shockwave ring, dust, cardboard debris, coin |
+| `Marketing/` | Key art, store capsules, social preview |
 
 ## Prefab mapping
 
