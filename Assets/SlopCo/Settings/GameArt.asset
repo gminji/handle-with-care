@@ -1,0 +1,120 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 38abe46e7c5e98a488413e21840ffb69, type: 3}
+  m_Name: GameArt
+  m_EditorClassIdentifier: SlopCo::SlopCo.Art.GameArt
+  logoEn: {fileID: 21300000, guid: 29d234bddc91d344787d41d10044434a, type: 3}
+  logoKo: {fileID: 21300000, guid: 4d16eba171136934d9c3fb3235331abc, type: 3}
+  logoSlopCo: {fileID: 21300000, guid: 709d350ddcdceac40b2958528a25abf1, type: 3}
+  appIcon: {fileID: 2800000, guid: 91df8803fe8774545a735794b6dd36b7, type: 3}
+  maps:
+  - {fileID: 21300000, guid: 51d1b83e774952e4f930811a889d75bd, type: 3}
+  - {fileID: 21300000, guid: 2cbd47b6e4677df4dabd4044514e9926, type: 3}
+  - {fileID: 21300000, guid: 53ca5a8539da41d418277c6bd2bd3f45, type: 3}
+  - {fileID: 21300000, guid: 31a7eeb717d20a44e9b4b8394199a83a, type: 3}
+  mapRandom: {fileID: 21300000, guid: 9f35ddf02ad7f7c46ad980cf784233b2, type: 3}
+  stampFired: {fileID: 21300000, guid: 56636affbd5eb1d458d6af1f73b99f1f, type: 3}
+  stampDelivered: {fileID: 21300000, guid: f2de94b30e7c68c40935e42f3693ab75, type: 3}
+  tutorial:
+  - {fileID: 21300000, guid: 335f8c67906f3c14a8f817618f466918, type: 3}
+  - {fileID: 21300000, guid: fece7b558223a6f49852454d6cd1b084, type: 3}
+  - {fileID: 21300000, guid: ed84f00cb63a015488b9ac22b206a98b, type: 3}
+  - {fileID: 21300000, guid: 2c41bae703b83cc4da67e4959bd9e01b, type: 3}
+  modifiers:
+  - {fileID: 21300000, guid: d5bc9682b9ad99e43bd7960e2de62180, type: 3}
+  - {fileID: 21300000, guid: 9fcd0e76bec034c4280944e0546a4e0f, type: 3}
+  - {fileID: 21300000, guid: 647744d7612096a4d9fbdd8b813c568c, type: 3}
+  - {fileID: 21300000, guid: 66c50ce6074527f41a7ddf614270d29d, type: 3}
+  - {fileID: 21300000, guid: b3b86abc196e8f04cba9b3442446934c, type: 3}
+  - {fileID: 21300000, guid: b07eecb20283e1645b6a00c2d3a3c5c3, type: 3}
+  - {fileID: 21300000, guid: 23d75577a4d153747b208b238d27926a, type: 3}
+  - {fileID: 21300000, guid: b472c12eb4f6b2647829b9a5e63199ed, type: 3}
+  augments:
+  - {fileID: 21300000, guid: 3aabc13613956d84b8b0c6a0663bdf70, type: 3}
+  - {fileID: 21300000, guid: e40c6c0f3f3b79f479ae6c2efcfba7b4, type: 3}
+  - {fileID: 21300000, guid: e46686a16a6d9b8449ec0b665f35ad7d, type: 3}
+  - {fileID: 21300000, guid: 51075db4c981b8b439e1cfe4f3ad9b97, type: 3}
+  - {fileID: 21300000, guid: db427bf90d2454b4b82dc7ab73199d3b, type: 3}
+  - {fileID: 21300000, guid: df99d889a0d61c64bb2fb6280c2cf9fc, type: 3}
+  - {fileID: 21300000, guid: 374a002076b0a5e4fa200cb609b9892d, type: 3}
+  - {fileID: 21300000, guid: 5bf0ca1becfbbff49bf0a33f06d4dec4, type: 3}
+  - {fileID: 21300000, guid: a191f51bba3c9eb45b538d517dede635, type: 3}
+  - {fileID: 21300000, guid: 68c33675c7792f749a05a603df5e9c27, type: 3}
+  - {fileID: 21300000, guid: dfe7c3ffb535a3048acbec658ce73535, type: 3}
+  - {fileID: 21300000, guid: bf467f05257d1bd47aefca4c6ed2b095, type: 3}
+  items:
+  - {fileID: 21300000, guid: d18e92f1e32b48f4aa405e18bac7c1e5, type: 3}
+  - {fileID: 21300000, guid: 136509ddb9d1d0f49903a1dba0aa53f4, type: 3}
+  - {fileID: 21300000, guid: c2b1586f100855a439f8d62767a595db, type: 3}
+  - {fileID: 21300000, guid: 77646df8842dc874bbf892c238fe2f6e, type: 3}
+  - {fileID: 21300000, guid: 32503a63f5a16044d9ef9b60f84e5699, type: 3}
+  - {fileID: 21300000, guid: 7a26793eca1b2a64c9d890689d925722, type: 3}
+  itemCapsule: {fileID: 21300000, guid: d2bf1c029a5d1fa4f84a29da91fa1ae4, type: 3}
+  upgrades:
+  - {fileID: 21300000, guid: 9a015651232ca88408d992c34936942e, type: 3}
+  - {fileID: 21300000, guid: 15f164979ca652b4c91adf86333559bf, type: 3}
+  - {fileID: 21300000, guid: 5e0de96618b312b4481fbdfa9f83747a, type: 3}
+  - {fileID: 21300000, guid: 674e0a6b4fd40d94e99857dc796f1e96, type: 3}
+  - {fileID: 21300000, guid: 74a3f23fa7719b042aed171db1c6f33a, type: 3}
+  cargo:
+  - {fileID: 21300000, guid: be8603bf295e74d4c9320d21164c42e2, type: 3}
+  - {fileID: 21300000, guid: b7e16681e4cdd82418dc07041afe3afc, type: 3}
+  - {fileID: 21300000, guid: 82b6a2f279672dd4fac0804894f7e81f, type: 3}
+  - {fileID: 21300000, guid: 903ca35ef2079c545924744870bb3040, type: 3}
+  ranks:
+  - {fileID: 21300000, guid: 1e560e02022d4ac4ebe54d2e62d0dae3, type: 3}
+  - {fileID: 21300000, guid: 11625105c1ad8034282045b2b887193d, type: 3}
+  - {fileID: 21300000, guid: af2e8c0c5dd2c5348b67cc3ba2f629fb, type: 3}
+  - {fileID: 21300000, guid: 8cd120e4cc63b11489b177948aa45e6d, type: 3}
+  - {fileID: 21300000, guid: b657d1b238afeda46b199200cd4bd9d5, type: 3}
+  grades:
+  - {fileID: 21300000, guid: de08bfb11fda89f42823f689a2bba27b, type: 3}
+  - {fileID: 21300000, guid: 26c1c5d830834f64684c58e29cbb0c5a, type: 3}
+  - {fileID: 21300000, guid: 42916b7e1b8eceb4ca32d0bd93921b34, type: 3}
+  - {fileID: 21300000, guid: 328376756ee4ace4e85adba9c74bd19a, type: 3}
+  - {fileID: 21300000, guid: 708f3ea7f81a9d049ad54e4c5c71d3a0, type: 3}
+  mvpHauler: {fileID: 21300000, guid: 10040e3aa72b97441a59e711f84b444d, type: 3}
+  mvpButterfingers: {fileID: 21300000, guid: eeae65a37a1aec54dab4638f95e15ed2, type: 3}
+  pingEmotes:
+  - {fileID: 21300000, guid: 8ee555f3f1bbc4e4886188ea371717e5, type: 3}
+  - {fileID: 21300000, guid: d0ae29959bb4f9841a11c73a1b27b1a5, type: 3}
+  - {fileID: 21300000, guid: 74a41520a038191408df8c45f66eedfe, type: 3}
+  - {fileID: 21300000, guid: 9935cfa6bec7c6d44a4bdeb1eb12ed93, type: 3}
+  - {fileID: 21300000, guid: 43dc501317b8de24a8686609b3463afe, type: 3}
+  - {fileID: 21300000, guid: c4ebae60decea83489626c737637eb41, type: 3}
+  hudFuse: {fileID: 21300000, guid: 1dd6777bd4991af48b2097c61c978c75, type: 3}
+  hudStamina: {fileID: 21300000, guid: 09970fdcf23ca4c49a11ac0b6fd8a07a, type: 3}
+  hudCash: {fileID: 21300000, guid: 4125bf4e77276b947b8ba6c4827bb8af, type: 3}
+  hudQuota: {fileID: 21300000, guid: 74d4f94c9d6a8f5478ae9279e1a658af, type: 3}
+  hudTimer: {fileID: 21300000, guid: 03b4ae7841e07d94eb472631b93682d9, type: 3}
+  hudDay: {fileID: 21300000, guid: 3ec7ec8c39a3dd7448b1f758d881da90, type: 3}
+  hudChain: {fileID: 21300000, guid: d60b290f9ec08164692691408ee04b27, type: 3}
+  hudVoice: {fileID: 21300000, guid: c5f7d382767ca3147be50a72911ccd19, type: 3}
+  hudRecord: {fileID: 21300000, guid: e44f5e94481f2b74dbbcaf753ad8f614, type: 3}
+  hudCrew: {fileID: 21300000, guid: a7820cc19efd90c4ea753aabeab987ba, type: 3}
+  decalFragile: {fileID: 2800000, guid: 9b8e192475098f842865bd37cdc270aa, type: 3}
+  decalThisSideUp: {fileID: 2800000, guid: eb598f5bfb642014a8992860266879c1, type: 3}
+  decalVanLivery: {fileID: 2800000, guid: 7f6b24d03a565d64ba6d5ff319c1a05c, type: 3}
+  decalLaneChevrons: {fileID: 2800000, guid: de6b9e27285d93e4382d8ee36061acaa, type: 3}
+  decalDeliveryZone: {fileID: 2800000, guid: b547d506d5f670140bc6be8e056c84d5, type: 3}
+  posterZeroDays: {fileID: 2800000, guid: c2b55d4de5165ec41a8dcdae55acdddf, type: 3}
+  posterEmployeeOfMonth: {fileID: 2800000, guid: cd7532b6997bffe46a0381360e0334c7, type: 3}
+  hazardStripes: {fileID: 2800000, guid: 26c9bcb1b278f1940a1679551285a44a, type: 3}
+  vfxSmoke: {fileID: 2800000, guid: 224e5378aced8e7418d15a6d786943d7, type: 3}
+  vfxSpark: {fileID: 2800000, guid: c68ec1afbeabc964597ea09458d5dcbb, type: 3}
+  vfxFlash: {fileID: 2800000, guid: 9b96519b358d14c41b854f5ce1f2fb9e, type: 3}
+  vfxShockwave: {fileID: 2800000, guid: 271afc5e342d653409729ae1fad83d4c, type: 3}
+  vfxDust: {fileID: 2800000, guid: 395477d3671f79741bb39741647487d5, type: 3}
+  vfxDebris: {fileID: 2800000, guid: cef88d6c3efa58c4f85081467f6f65f2, type: 3}
+  vfxCoin: {fileID: 2800000, guid: b91d4e33b46a37d4ca21df500fd8133a, type: 3}
+  vfxAlphaMaterial: {fileID: 2100000, guid: 9468de626b04b3c4297f20362d7492b5, type: 2}
+  vfxAdditiveMaterial: {fileID: 2100000, guid: 6a2e5d18f3274c24da8ac45410c089f1, type: 2}

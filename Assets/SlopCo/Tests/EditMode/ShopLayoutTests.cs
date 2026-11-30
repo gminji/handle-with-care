@@ -176,6 +176,12 @@ namespace SlopCo.Tests.EditMode
             var name = RectOf("MenuCanvas", cardPath + "/Name", w, h);
             var desc = RectOf("MenuCanvas", cardPath + "/Desc", w, h);
             var cost = RectOf("MenuCanvas", cardPath + "/Cost", w, h);
+            var icon = RectOf("MenuCanvas", cardPath + "/Icon", w, h);
+
+            Assert.IsFalse(icon.Overlaps(name), card + ": Icon overlaps Name");
+            Assert.IsFalse(icon.Overlaps(desc), card + ": Icon overlaps Desc");
+            Assert.IsFalse(icon.Overlaps(cost), card + ": Icon overlaps Cost");
+            AssertContains(cardRect, icon, card + "/Icon");
 
             Assert.IsFalse(name.Overlaps(desc), card + ": Name overlaps Desc");
             Assert.IsFalse(desc.Overlaps(cost), card + ": Desc overlaps Cost");

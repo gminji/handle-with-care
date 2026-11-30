@@ -1,4 +1,5 @@
 using UnityEngine;
+using SlopCo.Art;
 using UnityEngine.UI;
 using UnityEngine.InputSystem;
 using SlopCo.Core;
@@ -24,12 +25,15 @@ namespace SlopCo.UI
         private Camera _cam;
         private UIManager _ui;
 
+        private const float WheelIconSize = 52f;
+
         private bool _isOpen;
         private int _selected = -1;
 
         // Runtime overlay (built lazily, reused).
         private Canvas _canvas;
         private Text[] _labels;
+        private Image[] _icons;   // slice pictures (GameArt); a slice without one keeps its glyph line
 
         private void Awake()
         {
@@ -177,6 +181,7 @@ namespace SlopCo.UI
             var font = (Font)Resources.GetBuiltinResource(typeof(Font), "LegacyRuntime.ttf");
             var items = PingEmoteController.Items;
             _labels = new Text[items.Length];
+            _icons = new Image[items.Length];
             for (int i = 0; i < items.Length; i++)
             {
                 var lblGo = new GameObject("Slice" + i, typeof(RectTransform), typeof(Text));
@@ -194,6 +199,23 @@ namespace SlopCo.UI
                 rt.sizeDelta = new Vector2(180f, 70f);
                 rt.anchoredPosition = WheelMath.SliceCenterDir(i, items.Length) * GameConstants.WheelRadiusPixels;
                 _labels[i] = txt;
+
+                Sprite art = GameArt.PingEmote(i);
+                if (art != null)
+                {
+                    // Child of the label, so the selected slice's scale-up carries the picture too.
+                    var iconGo = new GameObject("Icon", typeof(RectTransform), typeof(Image));
+                    iconGo.transform.SetParent(lblGo.transform, false);
+                    var img = iconGo.GetComponent<Image>();
+                    img.sprite = art;
+                    img.preserveAspect = true;
+                    img.raycastTarget = false;
+                    var irt = img.rectTransform;
+                    irt.anchorMin = irt.anchorMax = new Vector2(0.5f, 0.5f);
+                    irt.sizeDelta = new Vector2(WheelIconSize, WheelIconSize);
+                    irt.anchoredPosition = new Vector2(0f, WheelIconSize * 0.5f + UITheme.FontBodyLarge * 0.5f);
+                    _icons[i] = img;
+                }
             }
 
             go.SetActive(false);
@@ -206,7 +228,8 @@ namespace SlopCo.UI
             for (int i = 0; i < _labels.Length && i < items.Length; i++)
             {
                 if (_labels[i] == null) continue;
-                _labels[i].text = items[i].Glyph + "\n" + Localization.Get(items[i].LocKey);
+                string label = Localization.Get(items[i].LocKey);
+                _labels[i].text = _icons[i] != null ? label : items[i].Glyph + "\n" + label;
             }
             HighlightLabels();
         }
@@ -224,6 +247,7 @@ namespace SlopCo.UI
                 Color c = UITheme.WheelColors[i];
                 c.a = sel ? 1f : UITheme.DisabledAlpha;
                 _labels[i].color = c;
+                if (_icons[i] != null) _icons[i].color = c;
                 _labels[i].transform.localScale = Vector3.one * (sel ? UIMotion.WheelSelectedScale : 1f);
             }
         }

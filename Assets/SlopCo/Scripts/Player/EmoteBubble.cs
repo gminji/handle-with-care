@@ -13,18 +13,19 @@ namespace SlopCo.Player
     {
         private Transform _owner;
         private TextMesh _tm;
+        private SpriteRenderer _icon;
         private Camera _cam;
         private float _age;
         private float _life;
 
         /// <summary>Spawn a bubble child over <paramref name="owner"/>; returns the GameObject so the caller can cap to one.</summary>
-        public static GameObject Spawn(Transform owner, string glyph, string label, Color color)
+        public static GameObject Spawn(Transform owner, string glyph, string label, Color color, Sprite icon = null)
         {
             var go = new GameObject("EmoteBubble");
             go.transform.SetParent(owner, false);   // child → auto-destroyed with the player; world pose set each frame
 
             var tm = go.AddComponent<TextMesh>();
-            tm.text = string.IsNullOrEmpty(label) ? glyph : glyph + "\n" + label;
+            tm.text = icon != null ? label : string.IsNullOrEmpty(label) ? glyph : glyph + "\n" + label;
             tm.color = color;
             tm.fontSize = 64;
             tm.characterSize = GameConstants.EmoteBubbleScale;
@@ -41,6 +42,13 @@ namespace SlopCo.Player
             }
 
             var b = go.AddComponent<EmoteBubble>();
+            if (icon != null)
+            {
+                // Picture above, label below the bubble point — the same block the two-line text made.
+                tm.anchor = TextAnchor.UpperCenter;
+                float h = WorldIcon.LineHeight(tm.fontSize, tm.characterSize) * GameConstants.BillboardIconLines;
+                b._icon = WorldIcon.Add(go.transform, icon, color, h, Vector3.up * (h * 0.5f));
+            }
             b._owner = owner;
             b._life = GameConstants.EmoteBubbleSeconds;
             return go;
@@ -67,6 +75,7 @@ namespace SlopCo.Player
             {
                 float t = _life > 0f ? _age / _life : 1f;
                 var c = _tm.color; c.a = Mathf.Clamp01(1f - t * t); _tm.color = c;
+                WorldIcon.SetAlpha(_icon, c.a);
             }
 
             if (_age >= _life) Destroy(gameObject);

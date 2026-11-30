@@ -1,6 +1,7 @@
 using Unity.Netcode;
 using UnityEngine;
 using UnityEngine.UI;
+using SlopCo.Art;
 using SlopCo.Core;
 using SlopCo.Gameplay;
 using SlopCo.Networking;
@@ -29,6 +30,18 @@ namespace SlopCo.UI
         [SerializeField] private Button copyButton;     // copy brag text to clipboard
         [SerializeField] private Text shareStatus;      // tiny "Saved ✓" / "Copied ✓" toast
         [SerializeField] private ShareCapture shareCapture;
+        [Header("Art (optional — GameArt pictures; the text stays as it is)")]
+        [Tooltip("FIRED / DELIVERED rubber stamp, a Card child placed just past the end of the title text.")]
+        [SerializeField] private Image stamp;
+        [Tooltip("Body children shown left of the grade, new-record, crew-rank and MVP lines.")]
+        [SerializeField] private Image gradeBadge;
+        [SerializeField] private Image recordBadge;
+        [SerializeField] private Image rankBadge;
+        [SerializeField] private Image haulerBadge;
+        [SerializeField] private Image butterBadge;
+
+        /// <summary>Gap between the end of the title text and the stamp, and the stamp's lift above the title's centre.</summary>
+        public const float StampGap = 12f, StampRise = 26f;
 
         // Snapshot of the currently-shown card, captured at the end of Show() for the share/copy actions.
         private string _shareSummary = "";
@@ -113,6 +126,9 @@ namespace SlopCo.UI
                 }
             }
 
+            GameArt art = GameArt.Current;
+            PlaceStamp(art == null ? null : phase == RoundPhase.GameOver ? art.stampFired : met ? art.stampDelivered : null);
+
             if (bodyText != null)
             {
                 string b = Localization.Get("res.cashquota")
@@ -171,6 +187,8 @@ namespace SlopCo.UI
                 // Chaos Rating block — the big screenshot badge + auto-generated punchline.
                 b += "\n\n— " + Localization.Get("grade.title") + " —";
                 b += $"\n{UITheme.Size(UITheme.FontH2, $"<color={UITheme.GradeHex((int)verdict.Grade)}><b>{RunGrade.Letter(verdict.Grade)}</b></color>")}   {BuildHeadline(verdict.Flavor, stats, day)}";
+                int gradeEnd = b.Length;   // line ends for the badges placed once the body is final
+                int recordEnd = -1, rankEnd = -1, haulerEnd = -1, butterEnd = -1, rankTier = 0;
 
                 if (flourish)
                 {
@@ -179,6 +197,7 @@ namespace SlopCo.UI
                                 : flourishCash  ? $"${cash}"   // pure number — no translation needed
                                 :                 Localization.Get("res.what.chain").Replace("{chain}", chain.ToString());
                     b += $"\n<color={UITheme.GoldHex}><b>{Localization.Get("res.newrecord").Replace("{what}", what)}</b></color>";
+                    recordEnd = b.Length;
                     if (titleText != null) titleText.color = UITheme.Gold; // gold overrides the phase tint — 4/255 drift fixed (design.md §5.5)
                     ScreenShake.Add(UIMotion.ShakeRecord);          // static global punch — no wiring needed
                     BestRecords.RaiseNewRecord();   // GameAudio plays the record stinger
@@ -195,6 +214,8 @@ namespace SlopCo.UI
                     b += "\n" + Localization.Get("crew.line")
                              .Replace("{rank}", (tier + 1).ToString())
                              .Replace("{name}", Localization.Get("rank." + tier));
+                    rankEnd = b.Length;
+                    rankTier = tier;
                     b += "\n" + UITheme.Size(UITheme.FontCaption, toNext > 0
                             ? Localization.Get("crew.progress").Replace("{run}", verdict.Score.ToString()).Replace("{tonext}", toNext.ToString())
                             : Localization.Get("crew.maxed").Replace("{run}", verdict.Score.ToString()));
@@ -234,13 +255,24 @@ namespace SlopCo.UI
                         ulong butter = MvpAward.TopDestroyer(tallies);
                         b += "\n\n— " + Localization.Get("mvp.title") + " —";
                         if (mvp != 0)
+                        {
                             b += "\n" + ColorizeForPlayer(mvp, Localization.Get("mvp.hauler").Replace("{val}", board.DeliveredBy(mvp).ToString()));
+                            haulerEnd = b.Length;
+                        }
                         if (butter != 0)
+                        {
                             b += "\n" + ColorizeForPlayer(butter, Localization.Get("mvp.butter").Replace("{val}", board.DestroyedBy(butter).ToString()));
+                            butterEnd = b.Length;
+                        }
                     }
                 }
 
                 bodyText.text = b;
+                TextLineBadge.Place(bodyText, gradeBadge, GameArt.Grade((int)verdict.Grade), gradeEnd);
+                TextLineBadge.Place(bodyText, recordBadge, art != null && recordEnd > 0 ? art.hudRecord : null, recordEnd);
+                TextLineBadge.Place(bodyText, rankBadge, rankEnd > 0 ? GameArt.Rank(rankTier) : null, rankEnd);
+                TextLineBadge.Place(bodyText, haulerBadge, art != null && haulerEnd > 0 ? art.mvpHauler : null, haulerEnd);
+                TextLineBadge.Place(bodyText, butterBadge, art != null && butterEnd > 0 ? art.mvpButterfingers : null, butterEnd);
 
                 // Snapshot for SHARE/COPY — plain-text brag (no rich tags) + the grade letter for the filename.
                 _gradeLetter = RunGrade.Letter(verdict.Grade);
@@ -260,6 +292,24 @@ namespace SlopCo.UI
             if (copyButton != null) copyButton.gameObject.SetActive(true);
             if (shareStatus != null) shareStatus.text = "";
         }
+
+        // Rubber stamp just past the end of the (centred) title text, so it never covers the translated words.
+        private void PlaceStamp(Sprite sprite)
+        {
+            if (stamp == null) return;
+            stamp.sprite = sprite;
+            stamp.enabled = sprite != null && titleText != null;
+            if (!stamp.enabled) return;
+            RectTransform title = titleText.rectTransform, rt = stamp.rectTransform;
+            rt.anchorMin = title.anchorMin;
+            rt.anchorMax = title.anchorMax;
+            rt.pivot = new Vector2(0.5f, 0.5f);
+            rt.anchoredPosition = title.anchoredPosition + StampOffset(titleText.preferredWidth, rt.sizeDelta);
+        }
+
+        /// <summary>Stamp centre relative to the title's centre for a title text this wide.</summary>
+        public static Vector2 StampOffset(float titleWidth, Vector2 stampSize)
+            => new Vector2(titleWidth * 0.5f + StampGap + stampSize.x * 0.5f, StampRise);
 
         // carrierId (player NetworkObjectId) → rich-text line tinted with that player's team color, so the
         // MVP/Butterfingers winner reads at a glance (same palette as the in-world tint + voice indicator).

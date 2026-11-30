@@ -47,6 +47,34 @@ They are **not CC0** and not public domain; their use is governed by the
 | `Assets/SlopCo/Art/Generated/VFX/` | Particle sprites: smoke, spark, explosion flash, shockwave ring, dust, cardboard debris, coin |
 | `Marketing/` | Key art, store capsules, social preview |
 
+The game finds every in-game image through `Assets/SlopCo/Settings/GameArt.asset`. Rebuild it with
+**SlopCo → Art → Rebuild GameArt Registry** and reapply the import settings with
+**SlopCo → Art → Apply Generated Import Settings**. When the registry is missing, each screen falls back to its
+old text or glyph. World decals and posters are placed directly in `Bootstrap.unity` and `Cargo_Bomb.prefab`
+(materials in `Assets/SlopCo/Settings/Decals/`). The marketing images are not used in the game.
+
+| Images | Where they appear in the game |
+|---|---|
+| Game logos (EN, KO) | Title screen in English and Korean; Japanese and Chinese keep the text title |
+| SlopCo logo, van livery | Both sides of the delivery van |
+| App icon | Player Settings default icon |
+| Map cards | Map-select buttons |
+| FIRED / DELIVERED stamps | Beside the results-card title |
+| Grade, rank and MVP badges, new-record icon | Results card, beside the matching lines |
+| Modifier icons | Daily-modifier banner |
+| Augment, item and upgrade icons | Shop cards, upgrade rows, item slots, teammate rows |
+| Cargo icons | Above each loose bomb (hidden while carried) |
+| Ping and emote icons | Ping wheel, world ping markers, emote bubbles |
+| HUD pictograms | Cash, quota, timer, day, chain, fuse and dash gauges, lobby player count, voice indicator |
+| Tutorial pictures | Grab and deliver steps of the tutorial; the help screen |
+| Shipping stickers | Faces of the bomb cargo box |
+| Hazard-stripe tile | Dock lip (`HazardStripeMat`) |
+| Lane chevrons | Bridges leading to the van |
+| Delivery-zone marking | Under the van, the size of its delivery area |
+| Posters | Harbor shed walls, rooftop alley walls |
+| Particle sprites | Impact, delivery and explosion effects |
+| Item capsule | Capsule pickup effect |
+
 ## Prefab mapping
 
 Cargo prefabs live in `Assets/SlopCo/Prefabs/`. `MassClass` is `OneHand = 0` / `TwoPerson = 1`

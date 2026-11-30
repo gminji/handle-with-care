@@ -12,18 +12,20 @@ namespace SlopCo.Gameplay
     public sealed class PingMarker : MonoBehaviour
     {
         private TextMesh _tm;
+        private SpriteRenderer _icon;
         private Camera _cam;
         private Vector3 _base;
         private float _age;
         private float _life;
 
-        public static GameObject Spawn(Vector3 hitPoint, string glyph, string label, Color color)
+        /// <summary>Drops a marker; with <paramref name="icon"/> the picture replaces the glyph line above the label.</summary>
+        public static GameObject Spawn(Vector3 hitPoint, string glyph, string label, Color color, Sprite icon = null)
         {
             var go = new GameObject("PingMarker");
             go.transform.position = hitPoint + Vector3.up * GameConstants.PingMarkerHeight;
 
             var tm = go.AddComponent<TextMesh>();
-            tm.text = string.IsNullOrEmpty(label) ? glyph : glyph + "\n" + label;
+            tm.text = icon != null ? label : string.IsNullOrEmpty(label) ? glyph : glyph + "\n" + label;
             tm.color = color;
             tm.fontSize = 64;
             tm.characterSize = GameConstants.PingMarkerScale;
@@ -40,6 +42,13 @@ namespace SlopCo.Gameplay
             }
 
             var m = go.AddComponent<PingMarker>();
+            if (icon != null)
+            {
+                // Label hangs below the point, picture sits above it — the same block the two-line text made.
+                tm.anchor = TextAnchor.UpperCenter;
+                float h = WorldIcon.LineHeight(tm.fontSize, tm.characterSize) * GameConstants.BillboardIconLines;
+                m._icon = WorldIcon.Add(go.transform, icon, color, h, Vector3.up * (h * 0.5f));
+            }
             m._base = go.transform.position;
             m._life = GameConstants.PingMarkerSeconds;
             return go;
@@ -68,6 +77,7 @@ namespace SlopCo.Gameplay
                 float t = _life > 0f ? _age / _life : 1f;
                 float a = t < 0.6f ? 1f : Mathf.Clamp01(1f - (t - 0.6f) / 0.4f);
                 var c = _tm.color; c.a = a; _tm.color = c;
+                WorldIcon.SetAlpha(_icon, a);
             }
 
             if (_age >= _life) Destroy(gameObject);

@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.UI;
+using SlopCo.Art;
 using SlopCo.Core;
 using SlopCo.Gameplay;
 
@@ -16,6 +17,8 @@ namespace SlopCo.UI
     {
         [SerializeField] private CanvasGroup group;
         [SerializeField] private Text label;
+        [Tooltip("Optional modifier picture before the label (GameArt); the label keeps its ★ marks when there is none.")]
+        [SerializeField] private Image icon;
 
         private float _target;
         private float _hideTimer;
@@ -42,7 +45,10 @@ namespace SlopCo.UI
             int day = rm != null ? rm.RoundNumber.Value : 1;
             var mod = DailyModifier.Roll(day);
             if (mod == DayModifier.None) { _target = 0f; return; } // clean day — nothing to reveal
-            if (label != null) label.text = "★ " + Localization.Get(DailyModifier.NameKey(mod)) + " ★";
+            Sprite sprite = GameArt.Modifier((int)mod);
+            string name = Localization.Get(DailyModifier.NameKey(mod));
+            if (label != null) label.text = sprite != null ? name : "★ " + name + " ★";
+            if (icon != null) { icon.sprite = sprite; icon.enabled = sprite != null; }
             _target = 1f;
         }
 

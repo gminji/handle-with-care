@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.UI;
+using SlopCo.Art;
 using SlopCo.Core;
 using SlopCo.Player;
 using SlopCo.Gameplay;
@@ -17,6 +18,8 @@ namespace SlopCo.UI
         [SerializeField] private GameObject panel;
         [SerializeField] private Text stepText;
         [SerializeField] private Text counterText;
+        [Tooltip("Optional picture beside the panel, shown on the steps that have one (GameArt tutorial art).")]
+        [SerializeField] private Image picture;
 
         private enum Step { Move = 0, Grab = 1, Deliver = 2, Done = 3 }
         private Step _step;
@@ -67,6 +70,8 @@ namespace SlopCo.UI
                     break;
             }
 
+            ShowPicture(_step == Step.Grab ? GameArt.Tutorial(0) : _step == Step.Deliver ? GameArt.Tutorial(3) : null);
+
             if (counterText != null)
                 counterText.text = _step == Step.Done
                     ? Localization.Get("tut.complete")
@@ -74,6 +79,13 @@ namespace SlopCo.UI
         }
 
         private void SetStep(string t) { if (stepText != null) stepText.text = t; }
+
+        private void ShowPicture(Sprite sprite)
+        {
+            if (picture == null) return;
+            if (picture.sprite != sprite) picture.sprite = sprite;
+            if (picture.enabled != (sprite != null)) picture.enabled = sprite != null;
+        }
 
         private void Advance()
         {

@@ -1,5 +1,6 @@
 using Unity.Netcode;
 using UnityEngine;
+using SlopCo.Art;
 
 namespace SlopCo.Items
 {
@@ -45,7 +46,8 @@ namespace SlopCo.Items
         private void RevealRpc(int itemId, Vector3 worldPos)
         {
             if (shell != null) shell.SetActive(false);
-            RevealPop.Spawn(worldPos);   // small client-side pickup effect (per-item kit model = later art pass)
+            // Small client-side pickup effect with the capsule picture (GameArt ITM-00) rising out of it.
+            RevealPop.Spawn(worldPos, GameArt.Current != null ? GameArt.Current.itemCapsule : null);
         }
     }
 }

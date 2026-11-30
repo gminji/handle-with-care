@@ -1,4 +1,5 @@
 using UnityEngine;
+using SlopCo.Art;
 using SlopCo.Audio;
 using SlopCo.Core;
 
@@ -30,6 +31,7 @@ namespace SlopCo.Player
         private const string SoundGlyph = "♪";
 
         private TextMesh _tm;
+        private SpriteRenderer _icon;   // the voice picture when the art registry is loaded; else _tm shows the glyph
         private Transform _billboard;
         private Camera _cam;
 
@@ -74,11 +76,18 @@ namespace SlopCo.Player
                 GameConstants.VoiceIndicatorBaseScale,
                 GameConstants.VoiceIndicatorPulseAmp,
                 GameConstants.VoiceIndicatorPulseSpeed);
-            _tm.characterSize = size;
-
             Color c = playerController != null ? playerController.CurrentColor : Color.white;
             c.a = Mathf.Clamp01(intensity);
-            _tm.color = c;
+            if (_icon != null)
+            {
+                WorldIcon.Fit(_icon, WorldIcon.LineHeight(64, size));
+                _icon.color = c;
+            }
+            else
+            {
+                _tm.characterSize = size;
+                _tm.color = c;
+            }
         }
 
         private void EnsureBillboard()
@@ -88,6 +97,14 @@ namespace SlopCo.Player
             var go = new GameObject("VoiceIndicator");
             go.transform.SetParent(transform, false); // child → auto-destroyed with the player; world pose set each frame
             _billboard = go.transform;
+
+            Sprite art = GameArt.Current != null ? GameArt.Current.hudVoice : null;
+            if (art != null)
+            {
+                _icon = go.AddComponent<SpriteRenderer>();
+                _icon.sprite = art;
+                return;
+            }
 
             _tm = go.AddComponent<TextMesh>();
             _tm.text = SoundGlyph;

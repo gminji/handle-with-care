@@ -1,6 +1,7 @@
 using System;
 using Unity.Netcode;
 using UnityEngine;
+using SlopCo.Art;
 using SlopCo.Core;
 using SlopCo.UI;
 
@@ -109,13 +110,13 @@ namespace SlopCo.Player
             if (item.Kind == PingEmoteKind.Emote)
             {
                 if (_liveBubble != null) Destroy(_liveBubble);
-                _liveBubble = EmoteBubble.Spawn(transform, item.Glyph, label, teamCol);
+                _liveBubble = EmoteBubble.Spawn(transform, item.Glyph, label, teamCol, GameArt.PingEmote(index));
             }
             else
             {
                 if (_liveMarker != null) Destroy(_liveMarker);
                 // Colour resolved live from the theme (see the Items comment) rather than stored on the item.
-                _liveMarker = SlopCo.Gameplay.PingMarker.Spawn(worldPos, item.Glyph, label, UITheme.WheelColors[index]);
+                _liveMarker = SlopCo.Gameplay.PingMarker.Spawn(worldPos, item.Glyph, label, UITheme.WheelColors[index], GameArt.PingEmote(index));
             }
 
             OnPingEmote?.Invoke(item.Kind == PingEmoteKind.Ping, worldPos);

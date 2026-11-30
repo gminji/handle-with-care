@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.UI;
+using SlopCo.Art;
 using SlopCo.Core;
 using SlopCo.Gameplay;
 using SlopCo.Items;
@@ -23,6 +24,8 @@ namespace SlopCo.UI
         [SerializeField] private Text[] cardNameTexts;
         [SerializeField] private Text[] cardDescTexts;
         [SerializeField] private Text[] cardCostTexts;
+        [Tooltip("Optional per-card picture of the offered augment or permanent item (GameArt).")]
+        [SerializeField] private Image[] cardIcons;
 
         private readonly int[] _offered = new int[8];
         private readonly bool[] _offeredIsItem = new bool[8];   // true = permanent item, false = crew augment
@@ -142,7 +145,15 @@ namespace SlopCo.UI
                 Set(cardNameTexts, i, Localization.Get(nameKey));
                 Set(cardDescTexts, i, Localization.Get(descKey));
                 Set(cardCostTexts, i, "$" + cost);
+                SetIcon(i, _offeredIsItem[i] ? GameArt.Item(_offered[i]) : GameArt.Augment(_offered[i]));
             }
+        }
+
+        private void SetIcon(int i, Sprite sprite)
+        {
+            if (cardIcons == null || i >= cardIcons.Length || cardIcons[i] == null) return;
+            cardIcons[i].sprite = sprite;
+            cardIcons[i].enabled = sprite != null;
         }
 
         // Forces every cached label (Name/Desc/Cost text + cost-state color/text + title cash line) to

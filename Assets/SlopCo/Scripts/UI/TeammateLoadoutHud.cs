@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using Unity.Netcode;
 using UnityEngine;
 using UnityEngine.UI;
+using SlopCo.Art;
 using SlopCo.Core;
 using SlopCo.Items;
 using SlopCo.Player;
@@ -20,12 +21,12 @@ namespace SlopCo.UI
     {
         [SerializeField] private GameObject root;
         [SerializeField] private RectTransform rowsParent;
-        [Tooltip("Inactive template row. Children named 'Dot' (Image), 'Aug' (Text), 'Item' (Text).")]
+        [Tooltip("Inactive template row. Children named 'Dot' (Image), 'Aug' (Text), 'Item' (Text), and optional 'AugIcon' / 'ItemIcon' (Image).")]
         [SerializeField] private GameObject rowTemplate;
         [SerializeField] private int maxRows = 3;
         [SerializeField] private float refreshInterval = 0.25f;
 
-        private sealed class Row { public GameObject go; public Image dot; public Text aug; public Text item; }
+        private sealed class Row { public GameObject go; public Image dot; public Text aug; public Text item; public Image augIcon; public Image itemIcon; }
         private readonly List<Row> _pool = new();
         private readonly List<PlayerController> _scratch = new();
         private float _timer;
@@ -89,6 +90,8 @@ namespace SlopCo.UI
             int itemId = inv != null
                 ? LoadoutView.ItemDisplayId(inv.ConsumableId.Value, inv.LastUsedItemId.Value)
                 : InventoryLogic.Empty;
+            SetIcon(row.augIcon, augId == InventoryLogic.Empty ? null : GameArt.Item(augId));
+            SetIcon(row.itemIcon, itemId == InventoryLogic.Empty ? null : GameArt.Item(itemId));
             if (row.item != null)
             {
                 if (itemId == InventoryLogic.Empty)
@@ -113,9 +116,20 @@ namespace SlopCo.UI
                     dot = t.Find("Dot") ? t.Find("Dot").GetComponent<Image>() : null,
                     aug = t.Find("Aug") ? t.Find("Aug").GetComponent<Text>() : null,
                     item = t.Find("Item") ? t.Find("Item").GetComponent<Text>() : null,
+                    augIcon = t.Find("AugIcon") ? t.Find("AugIcon").GetComponent<Image>() : null,
+                    itemIcon = t.Find("ItemIcon") ? t.Find("ItemIcon").GetComponent<Image>() : null,
                 });
             }
             return _pool[index];
+        }
+
+        // Hidden icons are switched off (not just blanked) so the row's layout group closes the gap.
+        private static void SetIcon(Image icon, Sprite sprite)
+        {
+            if (icon == null) return;
+            if (icon.sprite != sprite) icon.sprite = sprite;
+            bool show = sprite != null;
+            if (icon.gameObject.activeSelf != show) icon.gameObject.SetActive(show);
         }
 
         private void Hide()

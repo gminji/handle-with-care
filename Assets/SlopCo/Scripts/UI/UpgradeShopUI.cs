@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.UI;
+using SlopCo.Art;
 using SlopCo.Core;
 
 namespace SlopCo.UI
@@ -26,6 +27,7 @@ namespace SlopCo.UI
         // (±411), which is the tightest case any of the authored menus have to survive.
         private const float RowWidth = 1180f, RowHeight = 88f, RowSpacing = 96f, RowsCenterY = 10f;
         private const float BuyWidth = 280f, BuyHeight = 64f;
+        private const float IconSize = 64f;
 
         private struct Row
         {
@@ -174,12 +176,14 @@ namespace SlopCo.UI
             var row = new Row
             {
                 Name = MakeText(rowGo.transform, "Name", font, UITheme.FontBodyLarge, FontStyle.Bold, TextAnchor.MiddleLeft,
-                                new Vector2(-300f, 20f), new Vector2(560f, 32f), UITheme.TextPrimary),
+                                new Vector2(-260f, 20f), new Vector2(500f, 32f), UITheme.TextPrimary),
                 Desc = MakeText(rowGo.transform, "Desc", font, UITheme.FontBodySmall, FontStyle.Normal, TextAnchor.MiddleLeft,
-                                new Vector2(-300f, -16f), new Vector2(560f, 28f), UITheme.TextMuted),
+                                new Vector2(-260f, -16f), new Vector2(500f, 28f), UITheme.TextMuted),
                 Level = MakeText(rowGo.transform, "Level", font, UITheme.FontBodySmall, FontStyle.Bold, TextAnchor.MiddleCenter,
                                  new Vector2(120f, 0f), new Vector2(200f, 60f), UITheme.TextPrimary),
             };
+
+            MakeIcon(rowGo.transform, GameArt.Upgrade(track), new Vector2(-550f, 0f), IconSize);
 
             row.Buy = MakeButton(rowGo.transform, "Buy", font, new Vector2(430f, 0f), new Vector2(BuyWidth, BuyHeight),
                                  UITheme.FontBody, out var costLabel);
@@ -187,6 +191,23 @@ namespace SlopCo.UI
             int captured = track;   // capture per-iteration, exactly like AugmentShopUI's card wiring
             row.Buy.onClick.AddListener(() => Buy(captured));
             return row;
+        }
+
+        // Track picture at the row's left edge (GameArt); skipped when the art registry is not loaded.
+        private static void MakeIcon(Transform parent, Sprite sprite, Vector2 pos, float size)
+        {
+            if (sprite == null) return;
+            var go = new GameObject("Icon", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
+            go.transform.SetParent(parent, false);
+            var img = go.GetComponent<Image>();
+            img.sprite = sprite;
+            img.preserveAspect = true;
+            img.raycastTarget = false;
+            var rt = img.rectTransform;
+            rt.anchorMin = rt.anchorMax = new Vector2(0.5f, 0.5f);
+            rt.pivot = new Vector2(0.5f, 0.5f);
+            rt.sizeDelta = new Vector2(size, size);
+            rt.anchoredPosition = pos;
         }
 
         private static Text MakeText(Transform parent, string name, Font font, int size, FontStyle style,

@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.UI;
+using SlopCo.Art;
 using SlopCo.Core;
 using SlopCo.Items;
 using SlopCo.Player;
@@ -16,6 +17,9 @@ namespace SlopCo.UI
         [SerializeField] private GameObject root;
         [SerializeField] private Text consumableText;
         [SerializeField] private Text permanentText;
+        [Tooltip("Optional item pictures before each slot label (GameArt).")]
+        [SerializeField] private Image consumableIcon;
+        [SerializeField] private Image permanentIcon;
 
         private void Update()
         {
@@ -30,6 +34,7 @@ namespace SlopCo.UI
                 consumableText.text = c == InventoryLogic.Empty
                     ? Localization.Get("item.slot.empty")
                     : "[Q] " + Localization.Get(ItemCatalog.Get(c).nameKey);
+                SetIcon(consumableIcon, c == InventoryLogic.Empty ? null : GameArt.Item(c));
             }
             if (permanentText != null)
             {
@@ -37,7 +42,15 @@ namespace SlopCo.UI
                 permanentText.text = (p == InventoryLogic.Empty || !ItemCatalog.IsValid(p))
                     ? Localization.Get("item.slot.none")
                     : "[F] " + Localization.Get(ItemCatalog.Get(p).nameKey);
+                SetIcon(permanentIcon, (p == InventoryLogic.Empty || !ItemCatalog.IsValid(p)) ? null : GameArt.Item(p));
             }
+        }
+
+        private static void SetIcon(Image icon, Sprite sprite)
+        {
+            if (icon == null) return;
+            if (icon.sprite != sprite) icon.sprite = sprite;
+            if (icon.enabled != (sprite != null)) icon.enabled = sprite != null;
         }
     }
 }

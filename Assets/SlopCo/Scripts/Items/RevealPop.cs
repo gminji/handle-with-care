@@ -1,4 +1,5 @@
 using UnityEngine;
+using SlopCo.Core;
 
 namespace SlopCo.Items
 {
@@ -13,6 +14,8 @@ namespace SlopCo.Items
         private float _t;
         private Renderer _r;
         private MaterialPropertyBlock _mpb;
+        private SpriteRenderer _icon;   // optional capsule picture rising out of the pop
+        private Camera _cam;
         private static readonly int BaseColorId = Shader.PropertyToID("_BaseColor");
 
         private void Awake() { _r = GetComponent<Renderer>(); _mpb = new MaterialPropertyBlock(); }
@@ -29,11 +32,20 @@ namespace SlopCo.Items
                 _mpb.SetColor(BaseColorId, new Color(1f, 0.9f, 0.4f));
                 _r.SetPropertyBlock(_mpb);
             }
+            if (_icon != null)
+            {
+                var t = _icon.transform;
+                WorldIcon.Fit(_icon, 0.9f);   // undo the growing sphere's scale on this child
+                t.position = transform.position + Vector3.up * (0.4f + 0.8f * k);
+                if (_cam == null) _cam = Camera.main;
+                if (_cam != null) t.rotation = Quaternion.LookRotation(t.position - _cam.transform.position);
+                WorldIcon.SetAlpha(_icon, 1f - k * k);
+            }
             if (_t >= lifetime) Destroy(gameObject);
         }
 
         /// <summary>Spawn a one-shot reveal pop at a world point (client-side, auto-destroys).</summary>
-        public static void Spawn(Vector3 pos)
+        public static void Spawn(Vector3 pos, Sprite icon = null)
         {
             var go = GameObject.CreatePrimitive(PrimitiveType.Sphere);
             go.name = "ItemRevealPop";
@@ -41,7 +53,13 @@ namespace SlopCo.Items
             if (col != null) Destroy(col);
             go.transform.position = pos;
             go.transform.localScale = Vector3.one * 0.3f;
-            go.AddComponent<RevealPop>();
+            var pop = go.AddComponent<RevealPop>();
+            if (icon != null)
+            {
+                // Child of the pop so it is destroyed with it; Update keeps its size fixed while the sphere grows.
+                pop._icon = WorldIcon.Add(go.transform, icon, Color.white, 0.9f, Vector3.up * 0.4f);
+                pop._icon.name = "CapsuleIcon";
+            }
         }
     }
 }

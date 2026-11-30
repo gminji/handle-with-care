@@ -208,6 +208,9 @@ namespace SlopCo.Core
         public const float EmoteBubbleSeconds  = 2.5f;  // head emote bubble lifetime
         public const float EmoteBubbleHeight   = 3.0f;  // bubble height above player origin (above the voice ♪ at 2.6)
         public const float EmoteBubbleScale    = 0.20f; // bubble TextMesh characterSize
+        public const float BillboardIconLines  = 1.4f;  // ping / emote picture height, in label lines (replaces the glyph line)
+        public const float CargoTypeIconSize   = 0.7f;  // cargo-type picture above a loose bomb (world units)
+        public const float CargoTypeIconGap    = 0.35f; // gap between the bomb's top and that picture
         public const float WheelRadiusPixels   = 150f;  // slice-label ring radius on the runtime overlay
         public const float WheelInnerDeadzone  = 0.25f; // normalized cursor/stick radius below which release = cancel
         public const float PingAimMaxDistance  = 120f;  // max camera→cursor raycast distance for ping placement

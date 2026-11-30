@@ -1,5 +1,6 @@
 using Unity.Netcode;
 using UnityEngine;
+using SlopCo.Art;
 using SlopCo.Core;
 using SlopCo.Gameplay;
 
@@ -36,7 +37,9 @@ namespace SlopCo.Cargo
         private bool _detonated;
         private float _armTimer; // server-side post-spawn grace: fuse can't burn/detonate while > 0
         private float _blastMult = 1f; // today's modifier scales the blast (Demolition Day = bigger boom)
-        private static Material _boomMat;
+        private SpriteRenderer _typeIcon;   // cargo-type picture over a loose bomb (GameArt); hidden while carried
+        private Renderer _bodyRenderer;
+        private Camera _cam;
 
         // Replicated per-bomb archetype (server-write): drives the client-side tint + scale telegraph only. The
         // physics itself (fuse/friction/mass) is applied server-authoritatively and replicates on its own.
@@ -82,6 +85,7 @@ namespace SlopCo.Cargo
         private void ApplyArchetypeVisual(CargoArchetype a)
         {
             transform.localScale = Vector3.one * CargoArchetypeTable.ScaleMult(a);
+            SetTypeIcon(GameArt.Cargo((int)a));
             Color tint = CargoArchetypeTable.TintColor(a);
             if (tint.a < 0.01f || glowRenderers == null) return; // Standard — keep the prefab material
             foreach (var r in glowRenderers)
@@ -91,6 +95,39 @@ namespace SlopCo.Cargo
                 _mpb.SetColor(BaseColorId, tint);
                 r.SetPropertyBlock(_mpb);
             }
+        }
+
+        private void SetTypeIcon(Sprite sprite)
+        {
+            if (sprite == null)
+            {
+                if (_typeIcon != null) { _typeIcon.sprite = null; _typeIcon.enabled = false; }
+                return;
+            }
+            if (_typeIcon == null)
+            {
+                _typeIcon = WorldIcon.Add(transform, sprite, Color.white, GameConstants.CargoTypeIconSize, Vector3.zero);
+                _typeIcon.name = "TypeIcon";
+                if (glowRenderers != null && glowRenderers.Length > 0) _bodyRenderer = glowRenderers[0];
+                if (_bodyRenderer == null) _bodyRenderer = GetComponentInChildren<MeshRenderer>();
+            }
+            _typeIcon.sprite = sprite;
+            WorldIcon.Fit(_typeIcon, GameConstants.CargoTypeIconSize);   // the bomb's own scale just changed
+        }
+
+        // Keeps the type picture upright over the bomb (the bomb itself tumbles) and only while it lies loose.
+        private void LateUpdate()
+        {
+            if (_typeIcon == null || _typeIcon.sprite == null) return;
+            bool loose = _cargoItem == null || _cargoItem.State.Value == CarryState.Loose;
+            if (_typeIcon.enabled != loose) _typeIcon.enabled = loose;
+            if (!loose) return;
+
+            float top = _bodyRenderer != null ? _bodyRenderer.bounds.max.y : transform.position.y;
+            var t = _typeIcon.transform;
+            t.position = new Vector3(transform.position.x, top + GameConstants.CargoTypeIconGap + GameConstants.CargoTypeIconSize * 0.5f, transform.position.z);
+            if (_cam == null) _cam = Camera.main;
+            if (_cam != null) t.rotation = Quaternion.LookRotation(t.position - _cam.transform.position);
         }
 
         /// <summary>SERVER. Arm the fuse with a per-second burn rate (escalates each day) and an optional
@@ -201,31 +238,21 @@ namespace SlopCo.Cargo
             OnDetonated?.Invoke(pos); // hit-stop / extra juice listeners
         }
 
+        // Same burst helper as the rest of the game's juice. With the art registry: flash + smoke + ground
+        // shockwave + sparks (54 particles, under the old 60); without it, the original 60 orange squares.
         private static void Boom(Vector3 pos)
         {
-            if (_boomMat == null)
+            GameArt art = GameArt.Current;
+            if (art == null)
             {
-                var sh = Shader.Find("Universal Render Pipeline/Particles/Unlit");
-                if (sh == null) sh = Shader.Find("Sprites/Default");
-                _boomMat = new Material(sh);
+                Juice.Burst(pos, new Color(1f, 0.55f, 0.15f), 60, 11f, size: 0.35f, lifetime: 0.9f, gravity: 1.1f);
+                return;
             }
-            var go = new GameObject("FX_Boom");
-            go.transform.position = pos;
-            var ps = go.AddComponent<ParticleSystem>();
-            ps.Stop();
-            var main = ps.main;
-            main.startLifetime = 0.9f;
-            main.startSpeed = 11f;
-            main.startSize = 0.35f;
-            main.gravityModifier = 1.1f;
-            main.startColor = new Color(1f, 0.55f, 0.15f);
-            main.maxParticles = 60;
-            main.simulationSpace = ParticleSystemSimulationSpace.World;
-            var em = ps.emission; em.enabled = false;
-            var shape = ps.shape; shape.shapeType = ParticleSystemShapeType.Sphere; shape.radius = 0.2f;
-            ps.GetComponent<ParticleSystemRenderer>().material = _boomMat;
-            ps.Emit(60);
-            Object.Destroy(go, 1.4f);
+            Juice.Burst(pos, Color.white, 1, 0f, art.vfxFlash, size: 5f, lifetime: 0.2f, gravity: 0f, additive: true, grow: 1.4f);
+            Juice.Burst(pos, new Color(0.32f, 0.3f, 0.3f, 0.9f), 12, 1.6f, art.vfxSmoke, size: 1.8f, lifetime: 1.6f, gravity: -0.08f, grow: 2f);
+            Juice.Burst(pos + Vector3.up * 0.15f, new Color(1f, 0.8f, 0.5f), 1, 0f, art.vfxShockwave, size: 1f, lifetime: 0.4f,
+                        gravity: 0f, additive: true, grow: 10f, ground: true);
+            Juice.Burst(pos, new Color(1f, 0.7f, 0.3f), 40, 11f, art.vfxSpark, size: 0.3f, lifetime: 0.9f, gravity: 1.1f, additive: true);
         }
     }
 }
